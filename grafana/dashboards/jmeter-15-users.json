@@ -1,0 +1,28 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null}]},"unit":"short"}},"gridPos":{"h":6,"w":4,"x":0,"y":0},"id":1,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(15)","legendFormat":"Concurrent users","refId":"A"}],"title":"Virtual Users","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null}]},"unit":"short"}},"gridPos":{"h":6,"w":4,"x":4,"y":0},"id":2,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(60)","legendFormat":"Samples","refId":"A"}],"title":"JMeter Samples","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null}]},"unit":"percentunit"}},"gridPos":{"h":6,"w":4,"x":8,"y":0},"id":3,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(1)","legendFormat":"Success rate","refId":"A"}],"title":"Success Rate","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"reqps"}},"gridPos":{"h":6,"w":4,"x":12,"y":0},"id":4,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(3.9138943248532287)","legendFormat":"Throughput","refId":"A"}],"title":"Throughput","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"ms"}},"gridPos":{"h":6,"w":4,"x":16,"y":0},"id":5,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(688.9166666666669)","legendFormat":"Average","refId":"A"}],"title":"Average Response Time","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"ms"}},"gridPos":{"h":8,"w":12,"x":0,"y":6},"id":6,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single","sort":"none"}},"targets":[{"expr":"vector(1266.9333333333334)","legendFormat":"Homepage","refId":"A"},{"expr":"vector(744.5333333333333)","legendFormat":"Forest Management Certification","refId":"B"}],"title":"Average Response Time by Endpoint","type":"timeseries"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"ms"}},"gridPos":{"h":8,"w":12,"x":12,"y":6},"id":7,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single","sort":"none"}},"targets":[{"expr":"vector(2914)","legendFormat":"Homepage max","refId":"A"},{"expr":"vector(1746)","legendFormat":"Certification max","refId":"B"},{"expr":"vector(2914)","legendFormat":"Overall max","refId":"C"}],"title":"Maximum Response Time","type":"timeseries"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"reqps"}},"gridPos":{"h":8,"w":12,"x":0,"y":14},"id":8,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single","sort":"none"}},"targets":[{"expr":"vector(1.0091496232508073)","legendFormat":"Homepage","refId":"A"},{"expr":"vector(1.2087026591458503)","legendFormat":"Certification","refId":"B"},{"expr":"vector(3.9138943248532287)","legendFormat":"Total","refId":"C"}],"title":"Throughput by Endpoint","type":"timeseries"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"red","value":1}]},"unit":"short"}},"gridPos":{"h":8,"w":12,"x":12,"y":14},"id":9,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(0)","legendFormat":"Errors","refId":"A"}],"title":"Error Count","type":"stat"}
+  ],
+  "refresh":"10s",
+  "schemaVersion":39,
+  "tags":["performance","jmeter","15-users"],
+  "templating":{"list":[]},
+  "time":{"from":"now-1h","to":"now"},
+  "timezone":"browser",
+  "title":"JMeter 15 Users - Performance Summary",
+  "uid":"jmeter-15-users",
+  "version":1,
+  "weekStart":""
+}

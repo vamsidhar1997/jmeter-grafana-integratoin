@@ -1,0 +1,28 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"blue","value":null}]},"unit":"short"}},"gridPos":{"h":6,"w":4,"x":0,"y":0},"id":1,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(8)","legendFormat":"Concurrent users","refId":"A"}],"title":"Virtual Users","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null}]},"unit":"short"}},"gridPos":{"h":6,"w":4,"x":4,"y":0},"id":2,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(32)","legendFormat":"Samples","refId":"A"}],"title":"JMeter Samples","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null}]},"unit":"percentunit"}},"gridPos":{"h":6,"w":4,"x":8,"y":0},"id":3,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(1)","legendFormat":"Success rate","refId":"A"}],"title":"Success Rate","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"reqps"}},"gridPos":{"h":6,"w":4,"x":12,"y":0},"id":4,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(1.7196904557179709)","legendFormat":"Throughput","refId":"A"}],"title":"Throughput","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"ms"}},"gridPos":{"h":6,"w":4,"x":16,"y":0},"id":5,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(550.71875)","legendFormat":"Average","refId":"A"}],"title":"Average Response Time","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"ms"}},"gridPos":{"h":8,"w":12,"x":0,"y":6},"id":6,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single","sort":"none"}},"targets":[{"expr":"vector(1611.55)","legendFormat":"p95 latency","refId":"A"},{"expr":"vector(1698)","legendFormat":"p99 latency","refId":"B"},{"expr":"vector(1698)","legendFormat":"Maximum latency","refId":"C"}],"title":"8-User Response Time Summary","type":"timeseries"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"reqps"}},"gridPos":{"h":8,"w":12,"x":12,"y":6},"id":7,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single","sort":"none"}},"targets":[{"expr":"vector(1.7196904557179709)","legendFormat":"Run throughput","refId":"A"}],"title":"Throughput Trend","type":"timeseries"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"red","value":1}]},"unit":"short"}},"gridPos":{"h":8,"w":12,"x":0,"y":14},"id":8,"options":{"colorMode":"background","graphMode":"area","justifyMode":"center","reduceOptions":{"calcs":["lastNotNull"]},"textMode":"value_and_name"},"targets":[{"expr":"vector(0)","legendFormat":"Errors","refId":"A"}],"title":"Error Count","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"palette-classic"},"unit":"bytes"}},"gridPos":{"h":8,"w":12,"x":12,"y":14},"id":9,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single","sort":"none"}},"targets":[{"expr":"process_resident_memory_bytes","legendFormat":"Prometheus resident memory","refId":"A"}],"title":"Prometheus Memory Usage","type":"timeseries"}
+  ],
+  "refresh":"10s",
+  "schemaVersion":39,
+  "tags":["performance","jmeter","8-users"],
+  "templating":{"list":[]},
+  "time":{"from":"now-1h","to":"now"},
+  "timezone":"browser",
+  "title":"QA Website Performance Summary - 8 Users",
+  "uid":"website-performance",
+  "version":4,
+  "weekStart":""
+}

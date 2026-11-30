@@ -1,0 +1,9 @@
+apiVersion: 1
+
+datasources:
+  - name: JMeter Sample Data
+    uid: jmeter-samples
+    type: grafana-testdata-datasource
+    access: proxy
+    isDefault: false
+    editable: false

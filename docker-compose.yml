@@ -1,0 +1,68 @@
+version: "3.8"
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: perf-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+
+  graphite-exporter:
+    image: prom/graphite-exporter:v0.17.0
+    command:
+      - --graphite.mapping-config=/etc/graphite-exporter/mapping.yml
+      - --graphite.sample-expiry=30s
+    ports:
+      - "9108:9108"
+    volumes:
+      - ./prometheus/graphite-mapping.yml:/etc/graphite-exporter/mapping.yml:ro
+
+  grafana:
+    image: grafana/grafana:12.2.1
+    container_name: perf-grafana
+    depends_on:
+      - prometheus
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards/jmeter-live.json:/var/lib/grafana/provisioned-dashboards/jmeter-live.json:ro
+      - grafana_data:/var/lib/grafana
+
+  jmeter:
+    image: vscodeintegration-jmeter:local
+    build:
+      context: .
+      dockerfile: jmeter/Dockerfile
+    container_name: perf-jmeter
+    profiles: ["smoke"]
+    environment:
+      - JSONPLACEHOLDER_URL=https://jsonplaceholder.typicode.com
+      - REQRES_URL=https://reqres.in
+      - THREADS=1
+      - RAMPUP=1
+      - GRAFANA_URL=http://grafana:3000
+      - GRAFANA_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GRAFANA_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+    depends_on:
+      - grafana
+      - graphite-exporter
+    volumes:
+      - ./jmeter:/scripts
+      - ./grafana/dashboards:/grafana-dashboards
+    working_dir: /scripts
+    entrypoint: ["/bin/bash", "-lc", "/scripts/run-performance-test.sh"]
+
+volumes:
+  prom_data:
+  grafana_data:

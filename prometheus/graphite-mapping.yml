@@ -1,0 +1,40 @@
+mappings:
+  - match: '^jmeter\.test\.meanAT$'
+    match_type: regex
+    name: jmeter_active_threads
+  - match: '^jmeter\.test\.startedT$'
+    match_type: regex
+    name: jmeter_threads_started
+  - match: '^jmeter\.test\.endedT$'
+    match_type: regex
+    name: jmeter_threads_finished
+  - match: '^jmeter\.([^.]+)\.a\.count$'
+    match_type: regex
+    name: jmeter_sampler_samples
+    labels:
+      sampler: '${1}'
+  - match: '^jmeter\.([^.]+)\.ok\.count$'
+    match_type: regex
+    name: jmeter_sampler_successes
+    labels:
+      sampler: '${1}'
+  - match: '^jmeter\.([^.]+)\.ko\.count$'
+    match_type: regex
+    name: jmeter_sampler_failures
+    labels:
+      sampler: '${1}'
+  - match: '^jmeter\.([^.]+)\.a\.avg$'
+    match_type: regex
+    name: jmeter_sampler_response_time_ms
+    labels:
+      sampler: '${1}'
+  - match: '^jmeter\.([^.]+)\.a\.pct95$'
+    match_type: regex
+    name: jmeter_sampler_response_time_p95_ms
+    labels:
+      sampler: '${1}'
+  - match: '^jmeter\.([^.]+)\.a\.pct99$'
+    match_type: regex
+    name: jmeter_sampler_response_time_p99_ms
+    labels:
+      sampler: '${1}'
